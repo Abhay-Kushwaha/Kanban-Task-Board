@@ -1,0 +1,147 @@
+/* General Layout */
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    /* background: #f4f6f9; */
+    background-image: url("https://e0.pxfuel.com/wallpapers/421/377/desktop-wallpaper-lofi-hip-hop-radio-relaxing-beats-to-study-chill-relax-to-%E2%98%95%EF%B8%8F-anime-scenery-scenery-aesthetic.jpg");
+    backdrop-filter: blur(5px);
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+    color: #333;
+}
+
+.container {
+    width: 95%;
+    margin: auto;
+    padding: 20px;
+    text-align: center;
+}
+
+h1 {
+    margin-bottom: 20px;
+    color: #ffffff;
+    font-size: 3rem;
+    margin-top: -10px;
+    margin-bottom: 25px;
+}
+
+/* Task Form */
+.task-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    justify-content: center;
+}
+
+.task-form input,
+.task-form button {
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+}
+
+.task-form input {
+    flex: 1;
+    border: 1px solid #ccc;
+}
+
+.task-form button {
+    background: #007bff;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.task-form button:hover {
+    background: #0056b3;
+}
+
+/* Board Layout */
+.board {
+    display: flex;
+    gap: 20px;
+    justify-content: space-between;
+}
+
+.column {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(10px);
+    border: 1px solid black;
+    border-radius: 10px;
+    padding: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.column h2 {
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+    color: #000000;
+}
+
+.task-list {
+    min-height: 300px;
+    padding: 10px;
+    border: 2px dashed transparent;
+    border-radius: 5px;
+    transition: border 0.2s;
+}
+
+.task-list.drag-over {
+    border: 2px dashed #007bff;
+}
+
+/* Task Card */
+.task {
+    background: #f9fafc;
+    border: 1px solid #e0e0e0;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    text-align: left;
+    cursor: grab;
+    transition: transform 0.2s;
+}
+
+.task:active {
+    cursor: grabbing;
+}
+
+.task:hover {
+    transform: scale(1.02);
+}
+
+/* Responsive: stack form and columns on small screens */
+@media (max-width: 768px) {
+    .task-form {
+        flex-direction: column;
+        align-items: stretch;
+        /* full width instead of centered */
+        width: 95%;
+    }
+
+    .task-form input,
+    .task-form button {
+        width: 95%;
+        /* make form controls span full width */
+    }
+
+    .board {
+        flex-direction: column;
+        align-items: stretch;
+        /* make each column expand full width */
+        width: 95%;
+    }
+
+    .column {
+        width: 95%;
+        /* column takes full width */
+    }
+
+    .task {
+        width: 95%;
+        /* task card takes full width inside column */
+        box-sizing: border-box;
+    }
+}
